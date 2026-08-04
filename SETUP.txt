@@ -1,0 +1,17 @@
+# This is a recording of all of the CLI commands I ran to set up the project folder.
+# I had a compatibility issue with `uv` and my hard drive formatting that caused some of the setup to run slowly. I didn't time it, because it didn't seem relevant to the goal of the assessment.
+# Not shown: I create a new GitHub repo with an auto-generated `.gitignore`.
+git clone git@github.com:RileyTheEcon/r-takehome-assessment.git .
+git status
+
+# With local folder linked to repo, initialize `uv`
+# The provided project files are copied into the project folder
+setx UV_CACHE_DIR D:\Users\RC\.uv-cache
+uv init --package
+uv add pandas numpy scikit-learn statsmodels matplotlib pathlib logging nbformat nbclient nbconvert ipykernel
+uv add --dev pytest jupyter
+
+# Push project-ready folder to GitHub, start timer
+git add .
+git commit -m "Project Start ... "
+git push
