@@ -1,0 +1,4 @@
+catalog_arm,n_workers,mean_unemployment_duration_months,mean_prior_monthly_wage,mean_baseline_assessment,completion_rate,mean_skill_growth,employment_rate_6m,mean_wage_growth
+career_match,2000,6.6985,3790.318515,55.2289,0.842,9.010221550855992,0.659,217.57847
+neutral,2000,6.744,3779.7341850000003,54.729699999999994,0.8195,7.90979797979798,0.6095,175.84067499999998
+popular,2000,6.6885,3813.58365,55.17435,0.8325,7.636770623742454,0.594,165.818005

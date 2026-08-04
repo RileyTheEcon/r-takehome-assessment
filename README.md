@@ -1,71 +1,31 @@
 # Computational Economist Take-Home: Training Choice
 
-## Scenario
+Started: 7:32 PM
+Stopped: 9:38 PM
+Length: 2 hours, 6 minutes
 
-A fictional public employment agency offers jobseekers a catalog of training
-courses. The agency currently highlights its most popular courses, but it is
-considering a personalized ordering based on career alignment.
+## Setup
 
-Workers in a recent pilot were randomly shown one of three catalog orderings:
+Prior to the first push to GitHub and starting the timer, I ran the following to prepare the project folder:
 
-- `popular`: courses ordered using historical interest and satisfaction.
-- `career_match`: courses ordered using the worker's career-alignment score.
-- `neutral`: courses shown in a randomized order.
+```bash
+# Not shown: I create a new GitHub repo with an auto-generated `.gitignore`.
+git clone git@github.com:RileyTheEcon/r-takehome-assessment.git .
+git status # check ready
 
-Workers could choose any displayed course. The supplied files contain the
-course options they saw, their choices, and later outcomes.
+setx UV_CACHE_DIR D:\Users\RC\.uv-cache # set cache to local drive
+uv init --package
+uv add pandas numpy statsmodels matplotlib pathlib logging nbformat nbclient nbconvert ipykernel patsy
+uv add --dev pytest jupyter
+```
 
-## Your task
+## Execution
 
-Advise the agency whether it should retain the popular ordering, switch to
-career-match ordering, or test another approach.
+To run the project, it may be necessary to run `uv sync`, but otherwise the following will suffice.
 
-Address three questions:
+```bash
+uv run conlon-assessment
+```
 
-1. What appears to influence workers' course choices?
-2. How do the randomized catalog orderings affect completion, skill,
-   employment, and earnings outcomes?
-3. What should the agency do, and what can this analysis not establish?
+A new `report.html` should appear in the top-level directory.
 
-## Working expectations
-
-Timebox the exercise to two hours and stop when the time expires. We do not
-reward extra polish or unreported overtime.
-
-Use an AI coding agent as a normal part of the work; this reflects how our team
-works and the pace at which we operate. We expect it to perform a substantial
-portion of the implementation. You may use the tool of your choice. We are
-interested in how you frame the problem, make decisions, direct the agent, and
-judge its work—not prompt length, token usage, or adherence to a particular
-workflow. Retain the interaction history where your tool supports it; during
-the follow-up, be prepared to show how you approached the problem, verified
-outputs, corrected mistakes, and maintained ownership of the result.
-
-You may use any appropriate open-source libraries. No external data is needed.
-
-## Deliverables
-
-Submit:
-
-- A `uv`-managed Python project, including `pyproject.toml` and `uv.lock`.
-- Executable Python code that runs the analysis end to end with one documented
-  `uv run` command. A notebook may be used for private exploration, but a
-  notebook-only submission is not acceptable.
-- A small number of focused automated tests for the logic or data assumptions
-  you consider most important.
-- A short README containing the exact setup, execution, and test commands.
-- `report.html`, written for the director of the fictional employment agency,
-  containing no more than 1,500 words of prose and any plots needed to support
-  the analysis and recommendation.
-
-The report should explain your approach, findings, recommendation, and the
-important limitations on what the analysis can establish. Include tables or
-plots when they help communicate the result. The submitted code should
-reproduce the analysis and any figures in the report.
-
-Running the project repeatedly against the same supplied inputs should produce
-the same analytical results.
-
-We care more about sound reasoning, clear code, and a defensible recommendation
-than polish or the particular open-source libraries and internal project
-structure you choose.
